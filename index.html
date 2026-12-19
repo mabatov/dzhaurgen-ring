@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1a24">
+<meta name="description" content="Большое кольцо Джаургена. Учебный проект горного похода по Приэльбрусью, 20–30 августа 2027 года. Услуги не оказываются, набора в группу нет.">
+<title>Большое кольцо Джаургена · Приэльбрусье</title>
+<link rel="icon" href="summit.svg">
+<link rel="preload" href="vendor/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem('ring-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<script defer src="vendor/leaflet.js"></script>
+<script defer src="route.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="tent" viewBox="0 0 24 24"><path d="m10 3 11 17H3L14 3M8 20l4-7 4 7"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
+</svg>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="#top"><img src="summit.svg" alt="" width="39" height="39">Приэльбрусье <span>/</span> <b>Проект маршрута</b></a>
+  <nav aria-label="Разделы"><a href="#days">По дням</a><a href="#track">Карта</a><a href="#camps">Ночёвки</a><a href="#food">Питание</a></nav>
+  <button id="theme"><svg><use href="#sun"/></svg><span>Светлая</span></button>
+</header>
+<main>
+  <div class="hero">
+    <img class="mountains" src="elbrus.webp" alt="" fetchpriority="high">
+    <div class="eyebrow">20–30 августа 2027 <i></i> II категория сложности</div>
+    <h1>Большое кольцо<br>Джаургена</h1>
+    <p>По восточным и северным отрогам Эльбруса через высокогорные перевалы и долины к источникам Джилы-Су. Два радиальных выхода налегке.</p>
+    <div class="actions">
+      <a class="button primary" href="#track">Карта маршрута <svg><use href="#down"/></svg></a>
+      <a class="button" href="avgust-2.0.gpx" download><svg><use href="#download"/></svg> Скачать GPX</a>
+    </div>
+  </div>
+  <div class="stats" aria-label="Маршрут в цифрах">
+    <div><svg viewBox="0 0 24 24"><path d="M7 18h10a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h10"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/></svg><strong>110 км</strong><small>Длина маршрута</small></div>
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18M8 15h2m4 0h2"/></svg><strong>11 дней</strong><small>В пути</small></div>
+    <div><svg><use href="#tent"/></svg><strong>10 ночей</strong><small>В палатках</small></div>
+  </div>
+  <section id="days">
+    <div class="section-head"><div><small>01 / План похода</small><h2>Маршрут по дням</h2></div>
+      <button id="toggle">Раскрыть все</button></div>
+    <div id="itinerary"></div>
+    <p class="note">Время в пути указано без длительных привалов и страховочных работ. До старта нужна акклиматизация. В проекте предусмотрен дополнительный резервный день.</p>
+  </section>
+  <section id="track">
+    <div class="section-head"><div><small>02 / Кольцевой трек</small><h2>Карта маршрута</h2></div>
+    <a class="button" href="avgust-2.0.gpx" download><svg><use href="#download"/></svg>Скачать GPX</a></div>
+    <div class="panel map-panel">
+      <div id="filters" role="group" aria-label="Показать участок маршрута"></div>
+      <div class="map-tools"><strong id="segment"></strong><div class="tools">
+        <select id="layer" aria-label="Подложка карты"><option value="terrain">Рельеф</option><option value="osm">OpenStreetMap</option></select>
+        <button id="fit">Вписать трек</button></div></div>
+      <p id="offline" role="status" hidden>OpenStreetMap недоступна. Показываем локальную карту рельефа.</p>
+      <div id="map" aria-label="Карта похода с точками ночёвок"></div>
+      <div class="player">
+        <div class="readout"><button class="primary" id="play" aria-label="Запустить анимацию"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9Z"/></svg></button>
+          <div><small id="dayLabel">День 1</small><b id="date"></b></div>
+          <div><small>Пройдено</small><b id="km"></b></div>
+          <div><small>Высота</small><b id="height"></b></div>
+        </div>
+        <div id="profile"><canvas aria-hidden="true"></canvas></div>
+        <input id="position" type="range" min="0" value="0" step="1" aria-label="Положение на высотном профиле, в метрах от начала участка">
+        <div class="scale"><span>0 км</span><span id="length"></span></div>
+      </div>
+    </div>
+    <p class="note">Плановый трек «Август 2.0» · 108,86 км по GPX · высшая точка 3 476 м. Для просмотра на телефоне скачайте GPX и откройте его в <a href="https://organicmaps.app/ru/">Organic Maps</a>. Карты региона можно загрузить заранее.</p>
+    <h3 id="camps">Места ночёвок</h3>
+    <div class="panel" id="campList"></div>
+    <p class="note">Координаты стоянок взяты из проекта. Места ночёвок № 6 и 10 отстоят от линии трека примерно на 100 м.</p>
+  </section>
+  <section id="food">
+    <div class="section-head"><div><small>03 / Раскладка</small><h2>Питание на маршруте</h2></div></div>
+    <div class="panel resources" id="resources"><p>Продуктовая раскладка на 11 ходовых дней пока в работе. Здесь появится таблица с меню и количеством продуктов.</p></div>
+  </section>
+  <aside aria-labelledby="status">
+    <strong id="status">Учебный проект</strong>
+    <p>Сайт создан в учебных целях и работает в тестовом режиме. Мы не оказываем туристических услуг и не ведём набор в группу.</p>
+    <p>Маршрут и заявленная II категория сложности требуют согласования с маршрутно-квалификационной комиссией. Линии прохождения перевалов, переправы и места лагерей ещё предстоит проверить. Карта и GPX предназначены для ознакомления с проектом.</p>
+  </aside>
+</main>
+<footer><span>Приэльбрусье · Август 2027</span><a href="#top">Наверх ↑</a></footer>
+</div>
+</body></html>

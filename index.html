@@ -26,7 +26,7 @@
 <div class="wrap">
 <header class="topbar">
   <a class="brand" href="#top"><img src="summit.svg" alt="" width="39" height="39">Приэльбрусье <span>/</span> <b>Проект маршрута</b></a>
-  <nav aria-label="Разделы"><a href="#days">По дням</a><a href="#track">Карта</a><a href="#camps">Ночёвки</a><a href="#food">Питание</a></nav>
+  <nav aria-label="Разделы"><a href="#days">По дням</a><a href="#track">Карта</a><a href="#camps">Ночёвки</a><a href="#food">Питание</a><a href="#documents">Документы</a></nav>
   <button id="theme"><svg><use href="#sun"/></svg><span>Светлая</span></button>
 </header>
 <main>
@@ -79,7 +79,32 @@
   </section>
   <section id="food">
     <div class="section-head"><div><small>03 / Раскладка</small><h2>Питание на маршруте</h2></div></div>
-    <div class="panel resources" id="resources"><p>Продуктовая раскладка на 11 ходовых дней пока в работе. Здесь появится таблица с меню и количеством продуктов.</p></div>
+    <div class="panel resources" id="resources">
+      <div>
+        <h3>Пищевая раскладка на 11 дней</h3>
+        <p>Меню по дням, вес порций, список закупок, пищевая ценность продуктов и расчёт газа.</p>
+      </div>
+      <a class="button primary" href="materials/food.xlsx" download="Пищевая_раскладка_11_дней.xlsx" aria-label="Скачать пищевую раскладку в формате XLSX"><svg aria-hidden="true"><use href="#download"/></svg> Скачать XLSX · 63 КБ</a>
+    </div>
+  </section>
+  <section id="documents">
+    <div class="section-head"><div><small>04 / Материалы</small><h2>Документы маршрута</h2></div></div>
+    <div class="panel">
+      <div class="resources">
+        <div>
+          <h3>Паспорт маршрута</h3>
+          <p>Характеристики похода, перевалы, снаряжение и карты района.</p>
+        </div>
+        <a class="button" href="materials/passport.docx" download="Паспорт.docx" aria-label="Скачать паспорт маршрута в формате DOCX"><svg aria-hidden="true"><use href="#download"/></svg> Скачать DOCX · 1,76 МБ</a>
+      </div>
+      <div class="resources">
+        <div>
+          <h3>План похода</h3>
+          <p>Подробное описание переходов, график движения, профили высот и координаты ночёвок.</p>
+        </div>
+        <a class="button" href="materials/plan.docx" download="План.docx" aria-label="Скачать план похода в формате DOCX"><svg aria-hidden="true"><use href="#download"/></svg> Скачать DOCX · 954 КБ</a>
+      </div>
+    </div>
   </section>
   <aside aria-labelledby="status">
     <strong id="status">Учебный проект</strong>
